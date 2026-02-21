@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="/user.js"></script>
+    <link rel="stylesheet" href="/products.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Explorar Productos</h1>
+        <div>
+            <span>Bienvenido, <strong>{{user.full_name}}</strong></span>
+            <a href="/cart/{{user.cart}}" class="cart-link" style="margin-left: 15px; text-decoration: none; background: #f59e0b; color: white; padding: 10px 20px; border-radius: 8px;">
+                🛒 Mi Carrito
+            </a>
+        </div>
+    </header>
+
+    <div class="products-grid">
+        {{#each products}}
+        <div class="product-card">
+            <span class="category-badge">{{this.categoria}}</span>
+            <h3>{{this.nombre}}</h3>
+            <p class="description">{{this.descripcion}}</p>
+            <p class="price">${{this.precio}}</p>
+            
+            <p class="stock-info" style="color: {{#if this.stock}}#64748b{{else}}#ef4444{{/if}};">
+                {{#if this.stock}}Disponibles: {{this.stock}}{{else}}Sin Stock{{/if}}
+            </p>
+
+            <button 
+                class="btn-add"
+                onclick="addToCart('{{../user.cart}}', '{{this._id}}')"
+                {{#unless this.stock}}disabled{{/unless}}>
+                {{#if this.stock}}Añadir al carrito{{else}}Agotado{{/if}}
+            </button>
+        </div>
+        {{/each}}
+    </div>
+</div>
+</body>
+</html>

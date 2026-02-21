@@ -1,0 +1,36 @@
+<link rel='stylesheet' href='/login.css' />
+<div class='container'>
+  <div class='form-card' style='text-align: center;'>
+    <div
+      class='error-icon'
+      style='font-size: 4rem; margin-bottom: 10px;'
+    >⚠️</div>
+    <h2 style='color: #ef4444;'>Algo salio mal al iniciar sesion</h2>
+
+    <p class='subtitle'>{{message}}</p>
+
+    {{#if errorDetail}}
+      <p
+        style='background: #f1f1f1; padding: 10px; border-radius: 5px; font-family: monospace; font-size: 0.8em;'
+      >
+        {{errorDetail}}
+      </p>
+    {{/if}}
+
+    <div style='margin-top: 20px;'>
+      <a
+        href='javascript:history.back()'
+        class='btn-secondary'
+        style='text-decoration: none; color: #666; margin-right: 15px;'
+      >
+        ← Volver
+      </a>
+      <a
+        href='/login'
+        style='background: #3b82f6; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;'
+      >
+        Ir al Login
+      </a>
+    </div>
+  </div>
+</div>

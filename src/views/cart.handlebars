@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <link rel='stylesheet' href='/login.css' />
+<div class='container' style="max-width: 900px;">
+    <header style="margin-bottom: 20px; border-bottom: 2px solid #3b82f6; padding-bottom: 10px;">
+        <h1>Tu Carrito 🛒</h1>
+    </header>
+
+    {{#if cart.products.length}}
+    <div style="display: flex; gap: 20px;">
+        <div style="flex: 2;">
+           {{#each cart.products}}
+<div style="display: flex; align-items: center; ...">
+    <div style="flex: 1;">
+        <h3 style="margin: 0;">{{this.productInfo.nombre}}</h3>
+        
+        <p style="color: #666; font-size: 0.9em; margin: 5px 0;">Precio: ${{this.productInfo.precio}}</p>
+    </div>
+    <div style="text-align: center; margin: 0 20px;">
+        <p style="margin: 0; font-weight: bold;">Cantidad</p>
+        <span>{{this.quantity}}</span>
+    </div>
+    <div style="text-align: right;">
+        <button onclick="removeFromCart('{{../cart._id}}', '{{this.productInfo._id}}')" style="...">
+            Eliminar
+        </button>
+    </div>
+</div>
+{{/each}}
+        </div>
+
+        <div style="flex: 1; background: #f9fafb; padding: 20px; border-radius: 8px; height: fit-content; border: 1px solid #ddd;">
+            <h3>Resumen</h3>
+            <hr>
+            <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                <span style="font-size: 1.2em; font-weight: bold;">Total:</span>
+                <span style="font-size: 1.2em; font-weight: bold; color: #10b981;">${{total}}</span>
+            </div>
+            <button onclick="checkout()" style="width: 100%; background: #10b981; color: white; border: none; padding: 15px; border-radius: 5px; font-size: 1em; font-weight: bold; cursor: pointer;">
+                Finalizar Compra
+            </button>
+            <a href="/products" style="display: block; text-align: center; margin-top: 15px; color: #3b82f6; text-decoration: none;">Seguir comprando</a>
+        </div>
+    </div>
+    {{else}}
+    <div style="text-align: center; padding: 50px;">
+        <h2>Tu carrito está vacío 😱</h2>
+        <a href="/products" style="color: #3b82f6;">Ver productos</a>
+    </div>
+    {{/if}}
+</div>
+
+<script>
+    async function removeFromCart(cartId, productId) {
+        const response = await fetch(`/api/carts/${cartId}/product/${productId}`, { method: 'DELETE' });
+        if(response.ok) location.reload();
+    }
+
+    async function checkout() {
+        const cartId = "{{cart._id}}"; 
+
+        try {
+            const response = await fetch(`/api/carts/${cartId}/purchase`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            const result = await response.json();
+
+            if (result.status === 'success') {
+                const ticket = result.data.ticket;
+                alert(`¡Compra exitosa! Código: ${ticket.code} Total: $${ticket.amount}`);
+                
+                if (result.data.notProcessed.length > 0) {
+                    alert('Algunos productos no tenían stock suficiente y permanecen en el carrito.');
+                }
+                
+                window.location.href = '/products'; 
+            } else {
+                alert('Error al procesar la compra: ' + result.message);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Ocurrió un error en el servidor al intentar finalizar la compra.');
+        }
+    }
+</script>
+</body>
+</html>

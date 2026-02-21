@@ -1,0 +1,24 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class='profile-container'>
+      <h1>Bienvenido {{user.full_name}} </h1>
+      <h3>Tus datos:</h3>
+      <p>Email<strong> {{user.email}}</strong></p>
+      <p>Cart<strong> {{user.cart}}</strong></p>
+      <p>Edad<strong> {{user.age}}</strong></p>
+
+      <a href='/products'>Ir a productos</a>
+      <br />
+      <a href='api/sessions/current'>Ir a
+        <strong>API/SESSIONS/CURRENT</strong></a>
+      <br />
+      <a href='/api/sessions/logout'>Cerrar sesión</a>
+
+    </div>
+  </body>
+</html>

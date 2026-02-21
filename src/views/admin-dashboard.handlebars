@@ -1,0 +1,102 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Document</title>
+    <script src='/admin.js'></script>
+  </head>
+  <body>
+    <link rel='stylesheet' href='/login.css' />
+    <div class='container' style='max-width: 1000px;'>
+      <div class='form-card'>
+        <h2>Panel de Administración</h2>
+        <p>Bienvenido, {{user.full_name}} ({{user.role}})</p>
+
+        <section
+          style='margin-bottom: 40px; border-bottom: 1px solid #eee; padding-bottom: 20px;'
+        >
+          <h3>Crear Nuevo Producto</h3>
+          <form
+            id='product-form'
+            action='/api/products'
+            method='POST'
+            style='display: grid; grid-template-columns: 1fr 1fr; gap: 10px;'
+          >
+            <input type='text' name='nombre' placeholder='Título' required />
+            <input
+              type='text'
+              name='descripcion'
+              placeholder='Descripción'
+              required
+            />
+            <input type='number' name='precio' placeholder='Precio' required />
+            <input type='text' name='codigo' placeholder='Código' required />
+            <input type='number' name='stock' placeholder='Stock' required />
+            <input
+              type='text'
+              name='categoria'
+              placeholder='Categoría'
+              required
+            />
+            <button
+              type='submit'
+              style='grid-column: span 2; background: #10b981;'
+            >Crear Producto</button>
+          </form>
+        </section>
+
+        <section>
+          <h3>Inventario de Productos</h3>
+          <table
+            style='width: 100%; border-collapse: collapse; margin-top: 10px;'
+          >
+            <thead>
+              <tr style='background: #f3f4f6; text-align: left;'>
+                <th style='padding: 10px;'>Título</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each products}}
+                <tr style='border-bottom: 1px solid #eee;'>
+                  <td style='padding: 10px;'>{{this.nombre}}</td>
+                  <td>${{this.precio}}</td>
+                  <td>{{this.stock}}</td>
+                  <td style='display: flex; gap: 5px; padding: 10px;'>
+                    <button
+                      onclick="editProduct(
+    '{{this._id}}', 
+    '{{this.nombre}}', 
+    '{{this.descripcion}}', 
+    {{this.precio}}, 
+    '{{this.codigo}}', 
+    {{this.stock}}, 
+    '{{this.categoria}}'
+)"
+                      style='background: #3b82f6;'
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      onclick="deleteProduct('{{this._id}}')"
+                      style='background-color: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;'
+                    >
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </section>
+
+        <div style='margin-top: 20px;'>
+          <a href='/profile'>Volver al Perfil</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

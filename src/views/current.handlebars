@@ -1,0 +1,38 @@
+<div class="container mt-5">
+    <div class="card mx-auto" style="max-width: 500px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>Mi Perfil</h3>
+        </div>
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <img src="https://ui-avatars.com/api/?name={{user.full_name}}&background=0D6EFD&color=fff" 
+                     class="rounded-circle" alt="Avatar">
+            </div>
+
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <strong>Nombre Completo:</strong> {{user.full_name}}
+                </li>
+                <li class="list-group-item">
+                    <strong>Email:</strong> {{user.email}}
+                </li>
+                <li class="list-group-item">
+                    <strong>Edad:</strong> {{user.age}} años
+                </li>
+                <li class="list-group-item">
+                    <strong>Rol:</strong> 
+                    <span class="badge {{#if (eq user.role 'admin')}}bg-danger{{else}}bg-success{{/if}}">
+                        {{user.role}}
+                    </span>
+                </li>
+                <li class="list-group-item">
+                    <strong>ID de Carrito:</strong> <code class="text-muted">{{user.cart}}</code>
+                </li>
+            </ul>
+        </div>
+        <div class="card-footer text-center">
+            <a href="/products" class="btn btn-outline-primary btn-sm">Ir a la Tienda</a>
+           <a href="/api/sessions/logout">Cerrar Sesión</a>
+        </div>
+    </div>
+</div>
